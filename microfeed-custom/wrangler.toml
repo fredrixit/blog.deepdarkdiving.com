@@ -1,0 +1,41 @@
+# Microfeed Configuration for Deep Dark Diving Blog
+# This file configures the Cloudflare Workers environment
+
+name = "ddd-blog"
+main = "src/index.js"
+compatibility_date = "2024-01-01"
+
+# Account ID (replace with your Cloudflare Account ID)
+account_id = "YOUR_CLOUDFLARE_ACCOUNT_ID"
+
+# Cloudflare Pages configuration
+pages_build_output_dir = "dist"
+
+# R2 Bucket binding for media storage
+[[r2_buckets]]
+binding = "MEDIA_BUCKET"
+bucket_name = "ddd-blog-media"
+
+# D1 Database binding for post metadata
+[[d1_databases]]
+binding = "DB"
+database_name = "ddd-blog-db"
+database_id = "YOUR_D1_DATABASE_ID"
+
+# Environment variables
+[vars]
+SITE_NAME = "Deep Dark Diving Blog"
+SITE_URL = "https://blog.deepdarkdiving.com"
+SITE_DESCRIPTION = "Insights, stories, and updates from the deep"
+POSTS_PER_PAGE = "10"
+THEME_COLOR = "#e1201d"
+
+# Production environment
+[env.production]
+name = "ddd-blog"
+vars = { ENVIRONMENT = "production" }
+
+# Staging environment
+[env.staging]
+name = "ddd-blog-staging"
+vars = { ENVIRONMENT = "staging" }

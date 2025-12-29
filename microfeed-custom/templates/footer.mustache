@@ -1,0 +1,24 @@
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; {{year}} Deep Dark Diving. All rights reserved.</p>
+            <p>
+                <a href="https://www.deepdarkdiving.com/privacy.html">Privacy Policy</a> |
+                <a href="https://www.deepdarkdiving.com/terms.html">Terms of Service</a>
+            </p>
+        </div>
+    </footer>
+
+    <!-- Analytics (if needed) -->
+    {{#analyticsId}}
+    <script async src="https://www.googletagmanager.com/gtag/js?id={{analyticsId}}"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag('js', new Date());
+        gtag('config', '{{analyticsId}}');
+    </script>
+    {{/analyticsId}}
+</body>
+</html>

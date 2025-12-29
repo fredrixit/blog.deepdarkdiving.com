@@ -1,0 +1,67 @@
+{{> header}}
+
+<div class="container">
+    <header class="page-header">
+        <h1>Deep Dark Diving Blog</h1>
+        <p class="page-description">Insights, stories, and updates from the deep</p>
+    </header>
+
+    {{#posts.length}}
+    <ul class="post-list">
+        {{#posts}}
+        <li class="post-item">
+            <h2 class="post-title">
+                <a href="/posts/{{slug}}">{{title}}</a>
+            </h2>
+            <div class="post-meta">
+                <time datetime="{{isoDate}}">{{formattedDate}}</time>
+                {{#author}}
+                <span> &middot; By {{author}}</span>
+                {{/author}}
+            </div>
+            {{#excerpt}}
+            <p class="post-excerpt">{{excerpt}}</p>
+            {{/excerpt}}
+            <a href="/posts/{{slug}}" class="read-more">Read More &rarr;</a>
+        </li>
+        {{/posts}}
+    </ul>
+    {{/posts.length}}
+
+    {{^posts.length}}
+    <div class="empty-state">
+        <p>No posts yet. Check back soon!</p>
+    </div>
+    {{/posts.length}}
+
+    {{#pagination}}
+    <nav aria-label="Pagination">
+        <ul class="pagination">
+            {{#previousPage}}
+            <li>
+                <a href="{{previousPage}}" rel="prev">&larr; Newer</a>
+            </li>
+            {{/previousPage}}
+
+            {{#pages}}
+            <li>
+                {{#isCurrent}}
+                <span class="current" aria-current="page">{{number}}</span>
+                {{/isCurrent}}
+                {{^isCurrent}}
+                <a href="{{url}}">{{number}}</a>
+                {{/isCurrent}}
+            </li>
+            {{/pages}}
+
+            {{#nextPage}}
+            <li>
+                <a href="{{nextPage}}" rel="next">Older &rarr;</a>
+            </li>
+            {{/nextPage}}
+        </ul>
+    </nav>
+    {{/pagination}}
+</div>
+
+{{> footer}}

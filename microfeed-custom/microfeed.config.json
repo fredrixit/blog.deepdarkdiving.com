@@ -1,0 +1,45 @@
+{
+  "site": {
+    "name": "Deep Dark Diving Blog",
+    "description": "Insights, stories, and updates from the deep",
+    "url": "https://blog.deepdarkdiving.com",
+    "language": "en",
+    "author": "Deep Dark Diving Team"
+  },
+  "theme": {
+    "primaryColor": "#e1201d",
+    "backgroundColor": "#000000",
+    "textColor": "#ffffff",
+    "fontFamily": "DM Sans, sans-serif",
+    "customCSS": "/styles/ddd-theme.css"
+  },
+  "templates": {
+    "header": "templates/header.mustache",
+    "footer": "templates/footer.mustache",
+    "index": "templates/index.mustache",
+    "post": "templates/post.mustache"
+  },
+  "pagination": {
+    "postsPerPage": 10
+  },
+  "features": {
+    "comments": false,
+    "search": true,
+    "rss": true,
+    "sitemap": true
+  },
+  "media": {
+    "maxFileSize": "5MB",
+    "allowedTypes": ["image/jpeg", "image/png", "image/gif", "image/webp"],
+    "thumbnails": {
+      "small": 300,
+      "medium": 600,
+      "large": 1200
+    }
+  },
+  "seo": {
+    "enableOpenGraph": true,
+    "enableTwitterCard": true,
+    "defaultImage": "/images/og-default.png"
+  }
+}

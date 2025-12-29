@@ -1,0 +1,48 @@
+{{> header}}
+
+<article class="container">
+    <header class="post-header">
+        <h1>{{title}}</h1>
+        <div class="post-date">
+            <time datetime="{{isoDate}}">{{formattedDate}}</time>
+            {{#author}}
+            <span> &middot; By {{author}}</span>
+            {{/author}}
+        </div>
+    </header>
+
+    {{#featuredImage}}
+    <div class="post-featured-image">
+        <img src="{{featuredImage}}" alt="{{title}}" />
+    </div>
+    {{/featuredImage}}
+
+    <div class="post-content">
+        {{{content}}}
+    </div>
+
+    <footer class="post-footer">
+        {{#tags.length}}
+        <div class="post-tags">
+            <strong>Tags:</strong>
+            {{#tags}}
+            <a href="/tags/{{slug}}" class="tag">{{name}}</a>
+            {{/tags}}
+        </div>
+        {{/tags.length}}
+
+        <div class="post-navigation">
+            {{#previousPost}}
+            <a href="/posts/{{slug}}" class="btn btn-secondary">&larr; {{title}}</a>
+            {{/previousPost}}
+
+            <a href="/" class="btn btn-secondary">All Posts</a>
+
+            {{#nextPost}}
+            <a href="/posts/{{slug}}" class="btn btn-secondary">{{title}} &rarr;</a>
+            {{/nextPost}}
+        </div>
+    </footer>
+</article>
+
+{{> footer}}

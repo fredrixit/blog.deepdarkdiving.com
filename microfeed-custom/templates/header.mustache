@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="{{description}}">
+    <title>{{title}} - Deep Dark Diving Blog</title>
+
+    <!-- Custom DDD Theme -->
+    <link rel="stylesheet" href="/styles/ddd-theme.css">
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/x-icon" href="/favicon.ico">
+
+    <!-- Open Graph Meta Tags -->
+    <meta property="og:title" content="{{title}}">
+    <meta property="og:description" content="{{description}}">
+    <meta property="og:type" content="{{#isPost}}article{{/isPost}}{{^isPost}}website{{/isPost}}">
+    <meta property="og:url" content="{{url}}">
+    {{#image}}
+    <meta property="og:image" content="{{image}}">
+    {{/image}}
+
+    <!-- Twitter Card Meta Tags -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="{{title}}">
+    <meta name="twitter:description" content="{{description}}">
+    {{#image}}
+    <meta name="twitter:image" content="{{image}}">
+    {{/image}}
+</head>
+<body>
+    <header class="header">
+        <nav class="nav-container">
+            <a href="https://www.deepdarkdiving.com">
+                <!-- Replace with actual DDD logo path -->
+                <img src="/images/ddd-logo.png" alt="Deep Dark Diving Logo" class="logo">
+            </a>
+            <ul class="nav-menu">
+                <li><a href="https://www.deepdarkdiving.com" class="nav-link">Home</a></li>
+                <li><a href="https://www.deepdarkdiving.com/about.html" class="nav-link">About</a></li>
+                <li><a href="https://www.deepdarkdiving.com/services.html" class="nav-link">Services</a></li>
+                <li><a href="/" class="nav-link active">Blog</a></li>
+                <li><a href="https://www.deepdarkdiving.com/contact.html" class="nav-link">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
